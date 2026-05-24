@@ -1,0 +1,1225 @@
+/* ─── RESET & BASE ──────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Caveat', cursive;
+}
+
+/* ─── PAGE SYSTEM ───────────────────────────────────────── */
+.page {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* nav double-arrow (page 2 only now) */
+.nav-arrow {
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  font-size: 48px;
+  font-weight: 900;
+  color: #4ab3ff;
+  letter-spacing: -5px;
+  cursor: pointer;
+  z-index: 20;
+  user-select: none;
+  /* no hover transform */
+}
+
+/* ══════════════════════════════════════════════════════════
+   PAGE 1 — ENVELOPE (full-page click zone, image background)
+══════════════════════════════════════════════════════════ */
+#page1 {
+  background: #111;
+  align-items: center;
+  justify-content: center;
+}
+
+.page1-bg {
+  width: 100vw;
+  height: 100vh;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   PAGE 2 — CAMERA REPLACED WITH PHOTO SLOTS
+══════════════════════════════════════════════════════════ */
+#page2 {
+  background: #1e4a7a;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 32px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 32px);
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Top photo slot (replacing lace strip + bow) */
+.p2-top-photo {
+  width: 100%;
+  height: 80px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.top-photo-slot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  /* border removed */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.top-photo-slot .top-ph {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 16px;
+}
+
+.top-photo-slot input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.top-photo-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* page 2 main body */
+.p2-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 20px 40px 50px;
+}
+
+.p2-text {
+  width: 200px;
+  color: #c0d8f0;
+  font-size: 22px;
+  line-height: 1.75;
+}
+
+.p2-text-right {
+  text-align: right;
+}
+
+/* Empty photo slot replacing camera */
+.camera-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 290px;
+  flex-shrink: 0;
+}
+
+.cam-photo-container {
+  position: relative;
+  width: 100%;
+  max-height: 260px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.cam-photo-container>img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+.cam-photo-container>input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.cam-photo-slot {
+  position: relative;
+  width: 290px;
+  height: 220px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cam-photo-slot input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.cam-photo-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cam-ph {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 15px;
+  text-align: center;
+  padding: 4px;
+  pointer-events: none;
+}
+
+.hb-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.hb-happy {
+  font-family: 'Dancing Script', cursive;
+  font-size: 38px;
+  color: #4ab3ff;
+  line-height: 1;
+}
+
+.hb-birthday {
+  font-family: 'Abril Fatface', serif;
+  font-size: 72px;
+  color: #fff;
+  letter-spacing: 3px;
+  line-height: 1;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   PAGE 3 — MEMORIES
+══════════════════════════════════════════════════════════ */
+#page3 {
+  background: #5aa0e0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 32px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 32px);
+  flex-direction: column;
+  align-items: stretch;
+  padding: 20px 28px 60px;
+  gap: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* scrollable */
+}
+
+.p3-top-note {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.6;
+  text-align: right;
+}
+
+.p3-layout {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  align-items: flex-start;
+  padding-top: 24px;
+}
+
+.p3-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.p3-col-left {
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.p3-col-mid {
+  flex: 1;
+}
+
+.p3-col-right {
+  width: 180px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+#Balloon {
+  width: 210px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+#hbd-balloon {
+  display: block;
+  margin: 0 auto 10px;
+  width: 250px;
+  max-width: 90%;
+  height: auto;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* photo slots */
+.photo-slot,
+.car-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px dashed rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+}
+
+.photo-slot input[type=file],
+.car-slot input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.car-slot {
+  height: 110px;
+}
+
+/* Larger car slot for page 3 left */
+.car-slot-large {
+  height: 140px;
+}
+
+/* Spotify photo slot */
+.spotify-photo-slot {
+  height: 140px;
+  width: 100%;
+}
+
+.spotify-photo-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Balloon photo slot */
+.balloon-photo-slot {
+  width: 200px;
+  height: 250px;
+}
+
+.balloon-photo-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* polaroid */
+.polaroid {
+  background: #fff;
+  padding: 7px 7px 26px;
+  box-shadow: 2px 5px 14px rgba(0, 0, 0, 0.22);
+}
+
+.polaroid.tilt-neg {
+  transform: rotate(-2deg);
+}
+
+.polaroid.tilt-pos {
+  transform: rotate(2deg);
+}
+
+/* Larger polaroid for page 3 left */
+.polaroid-large {
+  width: 200px;
+}
+
+/* Collage polaroid style */
+.collage-polaroid {
+  width: 100%;
+  max-width: 600px;
+  margin: 14px auto 0;
+  margin-top: 50px;
+}
+
+#Collage {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+#lyrics-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 2px;
+  margin-top: 2px;
+}
+
+.pol-inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding-bottom: 90%;
+  overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(135deg, #b0ccc0, #7a9c8c);
+}
+
+.pol-inner input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.pol-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pol-ph {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* batman */
+.batman-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.batman-tag {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+
+.batman-figure {
+  position: relative;
+  width: 65px;
+  height: 75px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.batman-figure input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.batman-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+}
+
+.bat-ph {
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+}
+
+.handnote {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+/* Press button (page 3 nav) */
+.press-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 26px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1e4a7a;
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  z-index: 20;
+  user-select: none;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   PAGE 4 — SCRAPBOOK DARK
+══════════════════════════════════════════════════════════ */
+#page4 {
+  /* background removed — placeholder for user image */
+  background: #111;
+  background-size: cover;
+  background-position: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 28px 30px;
+  overflow: hidden;
+}
+
+.p4-layout {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.p4-top-note {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
+
+.p4-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.p4-side-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.handnote.white {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 16px;
+}
+
+/* Sticker slot (fav person / uno) */
+.sticker-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+  text-align: center;
+  width: 110px;
+  height: 70px;
+  padding: 6px;
+}
+
+.sticker-slot input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.sticker-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.uno-sticker-slot {
+  width: 88px;
+  height: 118px;
+  border-radius: 11px;
+}
+
+.p4-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Bigger polaroids for page 4 */
+.polaroid-dark {
+  background: #fff;
+  padding: 8px 8px 28px;
+  box-shadow: 3px 6px 18px rgba(0, 0, 0, 0.55);
+  width: 150px;
+}
+
+.p4-polaroid-big {
+  width: 180px;
+  position: relative;
+}
+
+/* Random position helpers */
+.p4-polaroid-big:first-child {
+  margin-top: 20px;
+}
+
+.p4-polaroid-big:last-child {
+  margin-top: -10px;
+}
+
+.polaroid-dark.tilt-neg {
+  transform: rotate(-2deg);
+}
+
+.polaroid-dark.tilt-pos {
+  transform: rotate(2deg);
+}
+
+.dark-inner {
+  padding-bottom: 95%;
+  background: linear-gradient(135deg, #a8c4b8, #7a9e8c);
+}
+
+.perfect-tag {
+  background: #e8e0d0;
+  border-radius: 22px;
+  padding: 5px 15px;
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  color: #555;
+  box-shadow: 1px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Extra shape slots */
+.p4-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.shape-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px dashed rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  text-align: center;
+}
+
+.shape-slot input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.shape-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.star-slot {
+  width: 80px;
+  height: 80px;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.heart-slot {
+  width: 80px;
+  height: 75px;
+  clip-path: path('M40 70 C15 50 0 35 0 22 C0 8 10 0 20 0 C28 0 35 5 40 12 C45 5 52 0 60 0 C70 0 80 8 80 22 C80 35 65 50 40 70Z');
+  clip-path: ellipse(40px 38px at 50% 50%);
+  /* fallback round */
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.cloud-slot {
+  width: 90px;
+  height: 60px;
+  border-radius: 40px 40px 30px 30px;
+  box-shadow: 20px 8px 0 rgba(255, 255, 255, 0.1), -20px 8px 0 rgba(255, 255, 255, 0.1);
+}
+
+.uno-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.love-you-row {
+  text-align: center;
+}
+
+.love-you {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 900;
+  font-size: 42px;
+  line-height: 1.05;
+}
+
+.ly {
+  display: inline-block;
+}
+
+.ly.l {
+  color: #e74c3c;
+}
+
+.ly.o {
+  color: #3498db;
+}
+
+.ly.v {
+  color: #e74c3c;
+}
+
+.ly.e {
+  color: #2ecc71;
+}
+
+.ly.y {
+  color: #9b59b6;
+}
+
+.ly.o2 {
+  color: #f39c12;
+}
+
+.ly.u {
+  color: #1abc9c;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   PAGE 4 — COLLAGE (clean full-page slot)
+══════════════════════════════════════════════════════════ */
+#page4 {
+  background: #111;
+  cursor: pointer;
+  padding: 0;
+}
+
+#p4-collage-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.p4-upload-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  border: 1.5px dashed rgba(255, 255, 255, 0.45);
+  border-radius: 30px;
+  padding: 8px 18px;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: 'Caveat', cursive;
+  font-size: 17px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.p4-upload-label:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.p4-upload-label input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  border-radius: 30px;
+}
+
+.p4-hint {
+  position: absolute;
+  bottom: 22px;
+  right: 24px;
+  z-index: 10;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+/* ══════════════════════════════════════════════════════════
+   PAGE 5 — MAKE A WISH (full page)
+══════════════════════════════════════════════════════════ */
+#page5 {
+  /* background removed — placeholder for user image */
+  background: #1a1a2e;
+  background-size: cover;
+  background-position: center;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  padding: 30px 40px;
+  width: 100vw;
+  height: 100vh;
+}
+
+.sparkle {
+  position: absolute;
+  color: #c8b89a;
+  font-size: 11px;
+  animation: twinkle 3s infinite;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5)
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1)
+  }
+}
+
+.p5-star {
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  font-size: 32px;
+  color: #b8a888;
+  opacity: 0.55;
+}
+
+.p5-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  height: 100%;
+}
+
+.p5-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 220px;
+}
+
+/* "MAKE A WISH" top-left, navy/dark blue, bigger */
+.make-a-wish {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 900;
+  font-size: 56px;
+  line-height: 1.05;
+  color: #3199da;
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+
+.car-slot-p5 {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 7px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 13px;
+}
+
+.car-slot-p5 input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.car-slot-p5 img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p5-note {
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  color: #4a80d4;
+  line-height: 1.6;
+}
+
+/* ── CAKE SCENE ─────────────────────────────── */
+.p5-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cake-scene {
+  position: relative;
+  width: min(280px, 32vw);
+  height: min(320px, 45vh);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+#cake-bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.75);
+}
+
+/* Main cake photo slot */
+.cake-photo-slot {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  text-align: center;
+}
+
+.cake-photo-slot input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.cake-photo-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cake slice div — bottom portion, slides right */
+.cake-slice-div {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  height: 38%;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+}
+
+.cake-slice-div.slid {
+  transform: translateX(160px);
+}
+
+.cake-slice-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: rgba(180, 200, 220, 0.3);
+  border: 1.5px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 0 0 8px 0;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 11px;
+  text-align: center;
+}
+
+.cake-slice-photo input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.cake-slice-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Horizontal note attached right of slice */
+.cake-note-div {
+  position: absolute;
+  bottom: 0;
+  left: 45%;
+  width: 200px;
+  height: 38%;
+  background: linear-gradient(135deg, #1e4a7a, #2a6090);
+  border-radius: 0 10px 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  z-index: 9;
+  transform: translateX(-200px);
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.cake-note-div.slid {
+  transform: translateX(0px);
+}
+
+.cake-note-text {
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  color: #fff;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* right lines */
+.p5-right {
+  width: 220px;
+}
+
+.p5-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fade-line {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: #4a80d4;
+  line-height: 1.5;
+  opacity: 0;
+  animation: fadeIn 0.8s forwards;
+  animation-delay: var(--d, 0s);
+}
+
+.left-fade {
+  opacity: 0;
+  animation: fadeIn 0.8s forwards;
+  animation-delay: 3.8s;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ─── RESPONSIVE LAYOUTS & SCROLL PREVENTIONS ─────────────── */
+@media (max-width: 768px) {
+
+  /* Page 2 responsiveness */
+  .p2-body {
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .p2-text {
+    width: 100%;
+    max-width: 290px;
+    text-align: center;
+  }
+
+  #page2 {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* Page 3 responsiveness */
+  .p3-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding-top: 10px;
+  }
+
+  .p3-col-left,
+  .p3-col-mid,
+  .p3-col-right {
+    width: 100%;
+    max-width: 320px;
+    align-items: center;
+  }
+
+  #page3 {
+    padding: 90px 20px 80px;
+    overflow-x: hidden;
+  }
+
+  .p3-top-note {
+    position: relative;
+    top: 0;
+    right: 0;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  #hbd-balloon {
+    width: 200px;
+  }
+
+  /* Page 5 responsiveness */
+  .p5-layout {
+    flex-direction: column;
+    height: auto;
+    gap: 30px;
+    padding: 80px 10px 40px;
+  }
+
+  .p5-left,
+  .p5-right {
+    width: 100%;
+    max-width: 280px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .make-a-wish {
+    align-self: center;
+  }
+
+  #page5 {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
